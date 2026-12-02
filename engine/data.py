@@ -18,8 +18,9 @@ while True:
 
 
 df=pd.DataFrame(df, columns=['timestamp','open','high','low','close','volume'])
-
 df['timestamp']=pd.to_datetime(df['timestamp'], unit='ms')
 df.set_index('timestamp', inplace=True) #inplace modifies the original dataframe instead of creating a new one
 print(df.head())
 print(df.shape)
+
+df.to_csv('BTCUSDT_1h.csv') #save the data to a csv file
